@@ -8,6 +8,7 @@ import 寿期扫 from "./pages/寿期扫.jsx";
 import 权威源 from "./pages/权威源.jsx";
 import 命中账 from "./pages/命中账.jsx";
 import 析核对 from "./pages/析核对.jsx";
+import 同票核证 from "./pages/同票核证.jsx";
 
 const 链 = [
   ["/", "析情屏"],
@@ -18,6 +19,7 @@ const 链 = [
   ["/权威源", "权威源"],
   ["/命中账", "命中账"],
   ["/析核对", "析核对"],
+  ["/同票核证", "同票核证"],
 ];
 
 export default function App() {
@@ -41,6 +43,7 @@ export default function App() {
           <Route path="/权威源" element={<权威源 />} />
           <Route path="/命中账" element={<命中账 />} />
           <Route path="/析核对" element={<析核对 />} />
+          <Route path="/同票核证" element={<同票核证 />} />
         </Routes>
       </main>
     </div>

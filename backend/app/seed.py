@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 析钉栈
+from app.modules import 析钉栈, 同票核证
 
 空桩说明 = {
     "半截回填回滚": "空桩待实装",
@@ -23,7 +23,6 @@ from app.modules import 析钉栈
     "悬空键收口": "空桩待实装",
     "正负热切": "空桩待实装",
     "掩码继承": "空桩待实装",
-    "同票核证": "空桩待实装"
 }
 
 
@@ -31,6 +30,7 @@ def 初始化库() -> None:
     c = 连接()
     try:
         析钉栈.初始化(c)
+        同票核证.初始化(c)
         for 名, 说明 in 空桩说明.items():
             c.execute(
                 "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",

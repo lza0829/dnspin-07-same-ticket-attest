@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.db import 连接
-from app.modules import 析钉栈
+from app.modules import 同票核证, 析钉栈
 
 api = APIRouter()
 
@@ -13,6 +13,12 @@ class 窗体(BaseModel):
     条数: int = Field(default=3, ge=1, le=8)
     名键: str = "svc.local"
     现在: float | None = None
+
+
+class 核证窗体(BaseModel):
+    # 同核号禁止运营手填：接口只收名键/票号，不收证号
+    名键: str = "attest.ok"
+    票号: str = ""
 
 
 def _run(fn, *a, **kw):
@@ -68,3 +74,28 @@ def 半截回填(body: 窗体):
 @api.get("/api/析核对")
 def 析核对():
     return _run(析钉栈.析核对)
+
+
+@api.post("/api/同票核证/灌种")
+def 同票灌种():
+    return _run(同票核证.灌种)
+
+
+@api.post("/api/同票核证/开票")
+def 同票开票(body: 核证窗体):
+    return _run(同票核证.开票, body.名键)
+
+
+@api.post("/api/同票核证/核对提交")
+def 同票核对提交(body: 核证窗体):
+    return _run(同票核证.核对提交, body.票号)
+
+
+@api.get("/api/同票核证/点验/{ticket}")
+def 同票点验(ticket: str):
+    return _run(同票核证.点验, ticket)
+
+
+@api.get("/api/同票核证/列表")
+def 同票列表():
+    return _run(同票核证.列表)
